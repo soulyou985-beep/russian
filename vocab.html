@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>러시아어 단어장</title>
+<style>
+:root{--bg:#f6f7fb;--surface:#fff;--surface2:#eef0f6;--border:#e1e4ee;--text:#151821;--text2:#555b6e;--muted:#8a90a2;--accent:#2f6b4f;--good:#13894a;--good-bg:#e5f4ec;--bad:#c23b3b;--bad-bg:#fbe8e8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--text2);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+button,select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top{display:grid;gap:12px;margin:16px 0}
+select{max-width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer;user-select:none;background:var(--surface)}
+.chip input{margin:0;accent-color:var(--accent)}
+.tabs{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+.tabs button{flex:1;border:0;border-radius:0;background:transparent}
+.tabs button.on{background:var(--accent);color:#fff}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text2)}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.label{font-size:12px;color:var(--text2);font-weight:600}
+.flash{perspective:1200px;height:340px;margin:12px 0;cursor:pointer;outline:none}
+.flash-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flash.flipped .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.back{transform:rotateY(180deg)}
+.ru{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+.big{font-size:52px;line-height:1.15;word-break:break-word}
+.hint{position:absolute;bottom:14px;font-size:12px;color:var(--muted)}
+.badge{position:absolute;top:14px;left:14px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+.st-known{background:var(--good-bg)}.st-known::before{content:"✓ ";color:var(--good)}
+.st-unknown{background:var(--bad-bg)}.st-unknown::before{content:"✗ ";color:var(--bad)}
+.st-new{background:var(--surface2);color:var(--text2)}
+.gtag{position:absolute;top:14px;right:14px;font-size:12px;color:var(--muted)}
+.back .w{font-size:38px;line-height:1.2}
+.back .pr{color:var(--text2);font-size:17px;margin:4px 0 10px}
+.back .ko{font-size:26px;font-weight:700;margin-bottom:16px}
+.say{min-height:36px;padding:4px 12px;font-size:14px}
+.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctrl .bad{background:var(--bad-bg)}.ctrl .good{background:var(--good-bg)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.keys{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.q{text-align:center;padding:20px 12px}
+.q .prompt{font-size:40px;line-height:1.2;padding:18px 0;word-break:break-word}
+.q .prompt.ko{font-size:28px;font-weight:700}
+.q .pr{color:var(--text2);font-size:15px;min-height:22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.opts button{min-height:62px;font-size:17px;position:relative}
+.opts button.ru{font-size:22px}
+.opts button .n{position:absolute;top:5px;left:9px;font-size:11px;color:var(--muted);font-family:system-ui}
+.opts button.right{background:var(--good-bg);border-color:var(--good)}
+.opts button.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.score{display:flex;justify-content:space-between;font-size:14px;color:var(--text2)}
+.fb{min-height:28px;margin-top:12px;font-weight:600}
+.grp{margin:18px 0 8px;font-weight:700;font-size:15px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cell{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:8px 10px;cursor:pointer}
+.cell .w{font-size:19px}
+.cell .ko{font-size:13px;color:var(--text2)}
+.cell.known{border-color:var(--good);background:var(--good-bg)}
+.cell.unknown{border-color:var(--bad);background:var(--bad-bg)}
+.empty{padding:40px 16px;text-align:center;color:var(--text2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Слова́! 러시아어 단어장</h1>
+  <div class="sub" id="sub"></div>
+  <div class="top">
+    <div class="row"><span class="label">주제</span><select id="theme"></select></div>
+    <div class="row"><span class="label">범위</span>
+      <select id="scope"><option value="all">전체</option><option value="unknown">모르는 것만</option><option value="new">아직 안 본 것</option><option value="notknown">외운 것 빼고</option></select>
+      <label class="chip"><input type="checkbox" id="shuffle" checked>섞기</label></div>
+    <div class="prog"><span id="progTxt"></span><div class="bar"><i id="progBar"></i></div></div>
+    <div class="tabs"><button data-mode="card" class="on">카드 학습</button><button data-mode="quiz">퀴즈</button><button data-mode="list">전체 목록</button></div>
+  </div>
+
+  <section id="v-card">
+    <div class="flash" id="flash" tabindex="0">
+      <div class="flash-in">
+        <div class="face front"><span class="badge" id="fBadge"></span><span class="gtag" id="fTheme"></span>
+          <div class="big ru" id="fW"></div><div class="hint">눌러서 뒤집기 (Space)</div></div>
+        <div class="face back"><span class="badge" id="bBadge"></span><span class="gtag" id="bTheme"></span>
+          <div class="w ru" id="bW"></div><div class="pr" id="bPr"></div><div class="ko" id="bKo"></div>
+          <button class="say" id="say">🔊 발음 듣기</button></div>
+      </div>
+    </div>
+    <div class="ctrl"><button class="bad" id="btnNo">✗ 모르겠어요</button><button class="good" id="btnYes">✓ 외웠어요</button></div>
+    <div class="nav"><button id="prev">← 이전</button><span class="sub" id="pos"></span><button id="next">다음 →</button></div>
+    <div class="keys">Space 뒤집기 · ←→ 이동 · X 모름 · O 외움 · S 발음</div>
+    <div class="empty" id="cardEmpty" hidden></div>
+  </section>
+
+  <section id="v-quiz" hidden>
+    <div class="row" style="margin-bottom:10px"><span class="label">문제 유형</span>
+      <select id="qtype"><option value="r2k">러시아어 → 뜻</option><option value="k2r">뜻 → 러시아어</option><option value="l2k">듣고 → 뜻</option></select>
+      <button id="qRestart">새로 시작</button></div>
+    <div class="card">
+      <div class="score"><span id="qPos"></span><span id="qScore"></span></div>
+      <div class="q"><div class="prompt ru" id="qPrompt"></div><div class="pr" id="qPr"></div>
+        <div class="opts" id="qOpts"></div><div class="fb" id="qFb"></div>
+        <button class="primary" id="qNext" hidden>다음 문제 →</button></div>
+    </div>
+    <div class="keys">1~4 답 고르기 · Enter 다음 · 틀린 단어는 자동으로 ‘모름’에 들어가요</div>
+  </section>
+
+  <section id="v-list" hidden>
+    <p class="sub">단어를 누르면 상태가 바뀝니다: 안 봄 → 외움 → 모름</p>
+    <div id="list"></div>
+    <div class="row" style="margin-top:16px"><button id="resetProg">진행 상황 초기화</button></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// 주제|러시아어(강세 표시)|발음|뜻
+const RAW = `
+@인사·기본
+приве́т|프리볘트|안녕 (친구끼리)
+здра́вствуйте|즈드라스트부이쩨|안녕하세요
+спаси́бо|스파시바|고마워요
+пожа́луйста|빠좔루스타|부탁해요 / 천만에요
+да|다|네
+нет|녜트|아니요
+до свида́ния|다 스비다니야|안녕히 가세요
+пока́|빠까|잘 가 (친구끼리)
+извини́те|이즈비니쩨|죄송합니다
+хорошо́|하라쇼|좋아요, 잘
+пло́хо|쁠로하|나빠요, 잘 못
+до́брое у́тро|도브라예 우뜨라|좋은 아침
+до́брый день|도브릐 졘|안녕하세요 (낮 인사)
+до́брый ве́чер|도브릐 볘체르|좋은 저녁
+споко́йной но́чи|스빠꼬이나이 노치|잘 자요
+меня́ зову́т|미냐 자부트|내 이름은 ~예요
+как дела́?|깍 질라|어떻게 지내?
+ла́дно|라드나|알았어
+коне́чно|까녜쉬나|물론이죠
+о́чень|오친|매우
+@가족
+семья́|시미야|가족
+ма́ма|마마|엄마
+па́па|빠빠|아빠
+мать|마치|어머니
+оте́ц|아쩨츠|아버지
+брат|브라트|형제 (형·오빠·남동생)
+сестра́|시스트라|자매 (누나·언니·여동생)
+сын|씐|아들
+дочь|도치|딸
+ба́бушка|바부쉬까|할머니
+де́душка|졔두쉬까|할아버지
+ребёнок|리뵤나크|아이
+де́ти|졔찌|아이들
+муж|무쉬|남편
+жена́|쥐나|아내
+дя́дя|쟈쟈|삼촌, 아저씨
+тётя|쬬쨔|이모·고모, 아주머니
+друг|드루크|친구
+де́вочка|졔바치까|여자아이
+ма́льчик|말칙|남자아이
+@숫자
+ноль|놀|0, 영
+оди́н|아진|1, 하나
+два|드바|2, 둘
+три|뜨리|3, 셋
+четы́ре|치띄례|4, 넷
+пять|뺘치|5, 다섯
+шесть|셰스치|6, 여섯
+семь|솀|7, 일곱
+во́семь|보심|8, 여덟
+де́вять|졔비치|9, 아홉
+де́сять|졔시치|10, 열
+два́дцать|드바짜치|20, 스물
+три́дцать|뜨리짜치|30, 서른
+сто|스또|100, 백
+ты́сяча|띄시차|1000, 천
+пе́рвый|뼤르븨|첫 번째
+второ́й|프따로이|두 번째
+мно́го|므노가|많이
+ма́ло|말라|조금, 적게
+число́|치슬로|숫자
+@색깔·모양
+цвет|츠볘트|색
+кра́сный|크라스늬|빨간
+си́ний|시니|파란 (짙은)
+голубо́й|갈루보이|하늘색의
+зелёный|질료늬|초록색의
+жёлтый|죨뜨이|노란
+бе́лый|볠릐|하얀
+чёрный|쵸르늬|검은
+се́рый|셰릐|회색의
+кори́чневый|까리치니븨|갈색의
+ора́нжевый|아란쥐븨|주황색의
+ро́зовый|로자븨|분홍색의
+фиоле́товый|피알례따븨|보라색의
+тёмный|쬼늬|어두운
+све́тлый|스볘뜰릐|밝은
+кру́глый|크루글릐|둥근
+круг|크루크|동그라미
+квадра́т|크바드라트|네모 (정사각형)
+треуго́льник|뜨리우골닉|세모 (삼각형)
+звезда́|즈비즈다|별
+@몸
+голова́|갈라바|머리
+лицо́|리쪼|얼굴
+глаз|글라스|눈
+у́хо|우하|귀
+нос|노스|코
+рот|로트|입
+зуб|주프|이 (치아)
+во́лосы|볼라싀|머리카락
+бровь|브로피|눈썹
+ше́я|셰야|목
+плечо́|쁠리초|어깨
+рука́|루까|손, 팔
+па́лец|빨리츠|손가락
+нога́|나가|발, 다리
+коле́но|깔례나|무릎
+живо́т|쥐보트|배
+спина́|스삐나|등
+се́рдце|셰르쩨|심장
+язы́к|이즥|혀, 언어
+те́ло|쩰라|몸
+@음식
+еда́|이다|음식
+хлеб|흘례프|빵
+вода́|바다|물
+молоко́|말라꼬|우유
+чай|차이|차
+ко́фе|꼬폐|커피
+сок|쏘크|주스
+мя́со|먀사|고기
+ры́ба|릐바|생선, 물고기
+яйцо́|이이쪼|달걀
+сыр|씌르|치즈
+суп|수프|수프
+рис|리스|쌀, 밥
+са́хар|사하르|설탕
+соль|쏠|소금
+торт|또르트|케이크
+моро́женое|마로쥐나예|아이스크림
+за́втрак|자프트라크|아침 식사
+обе́д|아볘트|점심 식사
+у́жин|우쥔|저녁 식사
+@과일·채소
+я́блоко|야블라까|사과
+гру́ша|그루샤|배 (과일)
+бана́н|바난|바나나
+апельси́н|아삘신|오렌지
+виногра́д|비나그라트|포도
+клубни́ка|클루브니까|딸기
+арбу́з|아르부스|수박
+лимо́н|리몬|레몬
+ви́шня|비쉬냐|체리
+пе́рсик|뼤르식|복숭아
+фру́кты|프룩띄|과일
+о́вощи|오바시|채소
+карто́шка|까르또쉬까|감자
+морко́вь|마르꼬피|당근
+помидо́р|빠미도르|토마토
+огуре́ц|아구례츠|오이
+лук|루크|양파
+капу́ста|까뿌스따|양배추
+гриб|그리프|버섯
+оре́х|아례흐|견과, 호두
+@동물
+живо́тное|쥐보트나예|동물
+соба́ка|사바까|개
+ко́шка|꼬쉬까|고양이
+пти́ца|쁘띠짜|새
+ло́шадь|로샤치|말
+коро́ва|까로바|소
+свинья́|스비니야|돼지
+овца́|아프짜|양
+ку́рица|꾸리짜|닭
+у́тка|우뜨까|오리
+медве́дь|미드볘치|곰
+волк|볼크|늑대
+лиса́|리사|여우
+за́яц|자이츠|토끼
+мышь|믜쉬|쥐
+обезья́на|아비지야나|원숭이
+слон|슬론|코끼리
+тигр|띠그르|호랑이
+лев|례프|사자
+змея́|즈미야|뱀
+@학교
+шко́ла|쉬꼴라|학교
+класс|클라스|반, 교실
+учи́тель|우치쩰|선생님
+учени́к|우치닉|학생
+кни́га|크니가|책
+тетра́дь|찌트라치|공책
+ру́чка|루치까|펜
+каранда́ш|까란다쉬|연필
+рези́нка|리진까|지우개
+портфе́ль|빠르트폘|책가방
+стол|스똘|책상, 탁자
+стул|스뚤|의자
+доска́|다스까|칠판
+уро́к|우로크|수업
+переме́на|삐리몌나|쉬는 시간
+вопро́с|바프로스|질문
+отве́т|아뜨볘트|대답
+сло́во|슬로바|단어
+бу́ква|부크바|글자 (알파벳)
+дома́шнее зада́ние|다마쉬녜예 자다니예|숙제
+@집
+дом|돔|집
+кварти́ра|크바르찌라|아파트
+ко́мната|꼼나따|방
+ку́хня|꾸흐냐|부엌
+окно́|아크노|창문
+дверь|드볘르|문
+крова́ть|끄라바치|침대
+дива́н|지반|소파
+шкаф|쉬까프|옷장, 장
+ла́мпа|람빠|램프, 전등
+холоди́льник|할라질닉|냉장고
+телеви́зор|찔리비자르|텔레비전
+телефо́н|찔리폰|전화
+часы́|치싀|시계
+ва́нная|반나야|욕실
+туале́т|뚜알례트|화장실
+посу́да|빠수다|그릇
+ча́шка|차쉬까|찻잔, 컵
+ло́жка|로쉬까|숟가락
+ви́лка|빌까|포크
+@옷
+оде́жда|아졔쥐다|옷
+руба́шка|루바쉬까|셔츠
+футбо́лка|푸드볼까|티셔츠
+пла́тье|쁠라찌예|원피스
+ю́бка|유프까|치마
+брю́ки|브류끼|바지
+джи́нсы|진싀|청바지
+ку́ртка|꾸르뜨까|재킷, 점퍼
+пальто́|빨또|코트
+ша́пка|샤프까|털모자
+шарф|샤르프|목도리
+перча́тки|삐르차뜨끼|장갑
+носки́|나스끼|양말
+о́бувь|오부피|신발
+ту́фли|뚜플리|구두
+кроссо́вки|끄라소프끼|운동화
+сапоги́|사빠기|부츠, 장화
+очки́|아치끼|안경
+сви́тер|스비떼르|스웨터
+карма́н|까르만|주머니
+@날씨·자연
+пого́да|빠고다|날씨
+со́лнце|쏜쩨|해, 햇빛
+дождь|도쉬치|비
+снег|스녜크|눈 (내리는 눈)
+ве́тер|볘쩨르|바람
+о́блако|오블라까|구름
+жа́рко|좌르까|더워요
+хо́лодно|홀라드나|추워요
+тепло́|찌플로|따뜻해요
+не́бо|녜바|하늘
+луна́|루나|달
+земля́|지믈랴|땅, 지구
+мо́ре|모례|바다
+река́|리까|강
+гора́|가라|산
+лес|례스|숲
+де́рево|졔리바|나무
+цвето́к|츠비또크|꽃
+трава́|뜨라바|풀
+о́зеро|오지라|호수
+@시간·계절
+вре́мя|브례먀|시간
+день|졘|낮, 날
+ночь|노치|밤
+у́тро|우뜨라|아침
+ве́чер|볘체르|저녁
+сего́дня|시보드냐|오늘
+за́втра|자프트라|내일
+вчера́|프치라|어제
+сейча́с|시차스|지금
+неде́ля|니졜랴|주, 일주일
+ме́сяц|몌시츠|달, 한 달
+год|고트|해, 년
+понеде́льник|빠니졜닉|월요일
+пя́тница|뺘뜨니짜|금요일
+суббо́та|수보따|토요일
+воскресе́нье|바스크리셰니예|일요일
+весна́|비스나|봄
+ле́то|례따|여름
+о́сень|오신|가을
+зима́|지마|겨울
+@장소
+го́род|고라트|도시
+у́лица|울리짜|거리
+магази́н|마가진|가게
+рестора́н|리스따란|식당
+кафе́|까페|카페
+больни́ца|발니짜|병원
+апте́ка|아프쩨까|약국
+банк|반크|은행
+по́чта|뽀치따|우체국
+парк|빠르크|공원
+библиоте́ка|비블리아쩨까|도서관
+музе́й|무졔이|박물관
+кино́|끼노|영화관, 영화
+ры́нок|릐나크|시장
+гости́ница|가스찌니짜|호텔
+вокза́л|바그잘|기차역
+аэропо́рт|아에라뽀르트|공항
+страна́|스뜨라나|나라
+Росси́я|라시야|러시아
+Коре́я|까례야|한국
+@교통·방향
+маши́на|마쉬나|자동차
+авто́бус|아프또부스|버스
+метро́|미뜨로|지하철
+по́езд|뽀이스트|기차
+самолёт|사말료트|비행기
+велосипе́д|빌라시뼤트|자전거
+такси́|딱시|택시
+кора́бль|까라블|배 (선박)
+доро́га|다로가|길
+биле́т|빌례트|표
+остано́вка|아스따노프까|정류장
+светофо́р|스비따포르|신호등
+пешко́м|삐쉬꼼|걸어서
+спра́ва|스쁘라바|오른쪽에
+сле́ва|슬례바|왼쪽에
+пря́мо|쁘랴마|똑바로
+здесь|즈졔시|여기
+там|땀|저기, 거기
+бли́зко|블리스까|가까이
+далеко́|달리꼬|멀리
+@사람·직업
+челове́к|칠라볘크|사람
+мужчи́на|무쉬치나|남자
+же́нщина|줸시나|여자
+врач|브라치|의사
+медсестра́|몌트시스트라|간호사
+студе́нт|스뚜졘트|대학생
+инжене́р|인쥐녜르|엔지니어
+води́тель|바지쩰|운전기사
+по́вар|뽀바르|요리사
+продаве́ц|쁘라다볘츠|판매원
+полице́йский|빨리쩨이스끼|경찰관
+пожа́рный|빠좌르늬|소방관
+худо́жник|후도쥐닉|화가
+музыка́нт|무즤깐트|음악가
+писа́тель|삐사쩰|작가
+спортсме́н|스빠르츠몐|운동선수
+лётчик|료칙|조종사
+фе́рмер|폐르메르|농부
+рабо́та|라보따|일, 직장
+сосе́д|사셰트|이웃
+@기본 동사
+быть|븨치|~이다, 있다
+есть|예스치|먹다
+пить|삐치|마시다
+спать|스빠치|자다
+идти́|잇찌|가다 (걸어서)
+е́хать|예하치|가다 (타고)
+жить|쥐치|살다
+люби́ть|류비치|사랑하다, 좋아하다
+хоте́ть|하쩨치|원하다
+знать|즈나치|알다
+говори́ть|가바리치|말하다
+смотре́ть|스마뜨례치|보다
+слу́шать|슬루샤치|듣다
+чита́ть|치따치|읽다
+писа́ть|삐사치|쓰다
+игра́ть|이그라치|놀다, 경기하다
+рабо́тать|라보따치|일하다
+учи́ться|우치짜|공부하다 (학교에서)
+де́лать|졜라치|하다, 만들다
+понима́ть|빠니마치|이해하다
+@기본 형용사
+большо́й|발쇼이|큰
+ма́ленький|말린끼|작은
+дли́нный|들린늬|긴
+коро́ткий|까로뜨끼|짧은
+но́вый|노븨|새로운
+ста́рый|스따릐|낡은, 늙은
+хоро́ший|하로쉬|좋은
+плохо́й|쁠라호이|나쁜
+краси́вый|끄라시븨|예쁜, 아름다운
+весёлый|비숄릐|즐거운
+гру́стный|그루스늬|슬픈
+бы́стрый|븨스뜨릐|빠른
+ме́дленный|몌들린늬|느린
+горя́чий|가랴치|뜨거운
+холо́дный|할로드늬|차가운
+лёгкий|료흐끼|가벼운, 쉬운
+тру́дный|뜨루드늬|어려운
+вку́сный|프꾸스늬|맛있는
+сла́дкий|슬라트끼|달콤한
+у́мный|움늬|똑똑한
+@대명사·의문사
+я|야|나
+ты|띄|너
+он|온|그 (남자)
+она́|아나|그녀
+мы|믜|우리
+вы|븨|당신, 너희
+они́|아니|그들
+кто|끄또|누구
+что|쉬또|무엇
+где|그졔|어디에
+когда́|까그다|언제
+почему́|빠치무|왜
+как|깍|어떻게
+ско́лько|스꼴까|얼마나, 몇
+како́й|까꼬이|어떤
+мой|모이|나의
+твой|뜨보이|너의
+э́то|에따|이것
+тот|또트|저것
+всё|프쇼|모두, 전부
+`;
+const THEMES=[], ALL=[];
+let cur=null;
+RAW.trim().split("\n").forEach(l=>{
+  l=l.trim(); if(!l) return;
+  if(l[0]==="@"){ cur=l.slice(1); THEMES.push(cur); return; }
+  const [w,pr,ko]=l.split("|"); ALL.push({id:THEMES.length+":"+w,w,pr,ko,t:cur});
+});
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="ru-vocab-v1";
+let prog={}; try{prog=JSON.parse(localStorage.getItem(KEY))||{};}catch{prog={};}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog));}catch{}};
+const stOf=it=>prog[it.w]||"new";
+const ST_TXT={known:"외움",unknown:"모름",new:"안 봄"};
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1600);}
+
+$("sub").textContent=`초등학생 수준 기본 단어 ${THEMES.length}개 주제 · 총 ${ALL.length}개`;
+$("theme").innerHTML=`<option value="">전체 주제</option>`+THEMES.map((t,i)=>`<option value="${i}">${i+1}. ${esc(t)} (${ALL.filter(a=>a.t===t).length})</option>`).join("");
+
+let mode="card",deck=[],idx=0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function pool(){const v=$("theme").value;return v===""?ALL:ALL.filter(a=>a.t===THEMES[+v]);}
+function buildDeck(){
+  const sc=$("scope").value;
+  deck=pool().filter(it=>sc==="all"||(sc==="notknown"?stOf(it)!=="known":stOf(it)===sc));
+  if($("shuffle").checked) shuffle(deck); idx=0;
+}
+function updateProgress(){
+  const p=pool(),k=p.filter(it=>stOf(it)==="known").length,u=p.filter(it=>stOf(it)==="unknown").length;
+  $("progTxt").textContent=`외움 ${k} · 모름 ${u} · 안 봄 ${p.length-k-u} / ${p.length}개`;
+  $("progBar").style.width=p.length?(k/p.length*100)+"%":"0";
+}
+
+// 발음
+let ruVoice=null;
+function pickVoice(){ if(!("speechSynthesis" in window)) return; ruVoice=speechSynthesis.getVoices().find(v=>/^ru/i.test(v.lang))||null; }
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(text){
+  if(!("speechSynthesis" in window)) return toast("이 브라우저는 음성 재생을 지원하지 않아요");
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text.replace(/́/g,"").replace(/[?]/g,""));
+  u.lang="ru-RU"; u.rate=.8; if(ruVoice) u.voice=ruVoice;
+  speechSynthesis.speak(u);
+}
+
+// 카드
+function badge(el,it){const s=stOf(it);el.className="badge st-"+s;el.textContent=ST_TXT[s];}
+function renderCard(){
+  const has=deck.length>0;
+  document.querySelector("#v-card .ctrl").hidden=!has; document.querySelector("#v-card .nav").hidden=!has;
+  $("flash").hidden=!has; $("cardEmpty").hidden=has;
+  if(!has){$("cardEmpty").textContent=$("scope").value==="unknown"?"‘모름’으로 표시한 단어가 없어요. 잘하고 있어요!":"선택한 범위에 단어가 없어요.";return;}
+  const it=deck[idx];
+  $("flash").classList.remove("flipped");
+  $("fW").textContent=it.w; $("bW").textContent=it.w; $("bPr").textContent="["+it.pr+"]"; $("bKo").textContent=it.ko;
+  $("fTheme").textContent=$("bTheme").textContent=it.t;
+  badge($("fBadge"),it); badge($("bBadge"),it);
+  $("pos").textContent=`${idx+1} / ${deck.length}`; $("prev").disabled=idx===0;
+}
+const flip=()=>$("flash").classList.toggle("flipped");
+function move(d){if(!deck.length)return;idx=Math.min(deck.length-1,Math.max(0,idx+d));renderCard();}
+function mark(s){
+  if(!deck.length)return;
+  prog[deck[idx].w]=s; save(); updateProgress();
+  if(idx<deck.length-1){idx++;renderCard();}
+  else{renderCard();toast(`한 바퀴 끝! 외움 ${deck.filter(it=>stOf(it)==="known").length} / ${deck.length}개`);}
+}
+
+// 퀴즈
+let q=null,qStats={n:0,ok:0},qOrder=[],qi=0;
+const QT={
+  r2k:{prompt:it=>it.w,pr:it=>"",ans:it=>it.ko,ruP:true,ruO:false},
+  k2r:{prompt:it=>it.ko,pr:it=>"",ans:it=>it.w,ruP:false,ruO:true},
+  l2k:{prompt:it=>"🔊",pr:it=>"화면을 누르면 다시 들려요",ans:it=>it.ko,ruP:false,ruO:false,listen:true},
+};
+function startQuiz(){qOrder=shuffle(deck.slice());qi=0;qStats={n:0,ok:0};nextQ();}
+function nextQ(){
+  const t=QT[$("qtype").value];
+  $("qFb").textContent="";$("qNext").hidden=true;$("qPr").textContent="";
+  const msg=m=>{$("qPrompt").className="prompt ko";$("qPrompt").textContent=m;$("qOpts").innerHTML="";};
+  if(!qOrder.length){msg("선택한 범위에 문제가 없어요");$("qPos").textContent="";return;}
+  if(qi>=qOrder.length){msg(`끝! ${qStats.n}문제 중 ${qStats.ok}개 정답 (${Math.round(qStats.ok/qStats.n*100)}%)`);$("qNext").hidden=false;$("qNext").textContent="다시 하기";q=null;return;}
+  const it=qOrder[qi],right=t.ans(it);
+  const src=pool().length>=4?pool():ALL;
+  const others=shuffle(src.filter(o=>t.ans(o)!==right).slice()).reduce((a,o)=>{if(a.length<3&&!a.includes(t.ans(o)))a.push(t.ans(o));return a;},[]);
+  const opts=shuffle([right,...others]);
+  q={it,right,done:false,listen:!!t.listen};
+  $("qPrompt").className="prompt"+(t.ruP?" ru":" ko");
+  $("qPrompt").textContent=t.prompt(it); $("qPr").textContent=t.pr(it);
+  $("qOpts").innerHTML=opts.map((o,i)=>`<button class="${t.ruO?"ru":""}" data-v="${esc(o)}"><span class="n">${i+1}</span>${esc(o)}</button>`).join("");
+  $("qPos").textContent=`${qi+1} / ${qOrder.length}`; $("qScore").textContent=`정답 ${qStats.ok} / ${qStats.n}`; $("qNext").textContent="다음 문제 →";
+  if(t.listen) speak(it.w);
+}
+function answer(btn){
+  if(!q||q.done)return; q.done=true; qStats.n++;
+  const ok=btn.dataset.v===q.right;
+  document.querySelectorAll("#qOpts button").forEach(b=>{if(b.dataset.v===q.right)b.classList.add("right");});
+  if(ok){qStats.ok++; if(stOf(q.it)!=="unknown") prog[q.it.w]="known";}
+  else{btn.classList.add("wrong"); prog[q.it.w]="unknown";}
+  $("qFb").textContent=(ok?"⭕ 정답! ":"❌ 오답 · ")+`${q.it.w} [${q.it.pr}] = ${q.it.ko}`;
+  if(q.listen){$("qPrompt").className="prompt ru";$("qPrompt").textContent=q.it.w;}
+  save(); updateProgress(); $("qScore").textContent=`정답 ${qStats.ok} / ${qStats.n}`;
+  qi++; $("qNext").hidden=false; $("qNext").focus();
+}
+
+// 목록
+function renderList(){
+  const p=pool();
+  const groups=THEMES.filter(t=>p.some(a=>a.t===t));
+  $("list").innerHTML=groups.map(t=>`<div class="grp">${esc(t)}</div><div class="list">`+p.filter(a=>a.t===t).map(it=>`<div class="cell ${stOf(it)}" data-w="${esc(it.w)}"><div class="w ru">${esc(it.w)}</div><div class="ko">${esc(it.ko)}</div></div>`).join("")+`</div>`).join("");
+}
+
+function refresh(){buildDeck();updateProgress();if(mode==="card")renderCard();else if(mode==="quiz")startQuiz();else renderList();}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  mode=b.dataset.mode; document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  for(const m of["card","quiz","list"]) $("v-"+m).hidden=m!==mode; refresh();
+}));
+$("theme").addEventListener("change",refresh); $("scope").addEventListener("change",refresh); $("shuffle").addEventListener("change",refresh);
+$("flash").addEventListener("click",flip);
+$("say").addEventListener("click",e=>{e.stopPropagation();speak(deck[idx].w);});
+$("prev").addEventListener("click",()=>move(-1)); $("next").addEventListener("click",()=>move(1));
+$("btnNo").addEventListener("click",()=>mark("unknown")); $("btnYes").addEventListener("click",()=>mark("known"));
+$("qtype").addEventListener("change",startQuiz);
+$("qRestart").addEventListener("click",()=>{buildDeck();startQuiz();});
+$("qPrompt").addEventListener("click",()=>{if(q&&q.listen&&!q.done)speak(q.it.w);});
+$("qOpts").addEventListener("click",e=>{const b=e.target.closest("button");if(b)answer(b);});
+$("qNext").addEventListener("click",()=>{if(!q&&qi>=qOrder.length){buildDeck();startQuiz();}else nextQ();});
+$("list").addEventListener("click",e=>{
+  const c=e.target.closest(".cell");if(!c)return;
+  const w=c.dataset.w,next={new:"known",known:"unknown",unknown:"new"}[prog[w]||"new"];
+  if(next==="new")delete prog[w];else prog[w]=next; save();updateProgress();renderList();
+});
+$("resetProg").addEventListener("click",()=>{if(confirm("외움/모름 표시를 모두 지울까요?")){prog={};save();refresh();toast("초기화했어요");}});
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("select,input")||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(mode==="card"&&deck.length){
+    const k=e.key.toLowerCase();
+    if(e.key===" "){e.preventDefault();flip();}
+    else if(e.key==="ArrowRight")move(1); else if(e.key==="ArrowLeft")move(-1);
+    else if(k==="x")mark("unknown"); else if(k==="o")mark("known"); else if(k==="s")speak(deck[idx].w);
+  }else if(mode==="quiz"){
+    if(/^[1-4]$/.test(e.key)){const b=document.querySelectorAll("#qOpts button")[+e.key-1];if(b)answer(b);}
+    else if(e.key==="Enter"&&!$("qNext").hidden){e.preventDefault();$("qNext").click();}
+  }
+});
+refresh();
+</script>
+</body>
+</html>

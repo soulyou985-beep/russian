@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#7a1f3d"/>
+  <!-- 말풍선 -->
+  <path d="M96 128h320a40 40 0 0 1 40 40v152a40 40 0 0 1-40 40H236l-84 64v-64h-56a40 40 0 0 1-40-40V168a40 40 0 0 1 40-40z" fill="#ffffff"/>
+  <!-- 키릴 Д (선으로) -->
+  <g fill="none" stroke="#7a1f3d" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 312V312M188 312h136M206 312l26-120h48l26 120"/>
+    <path d="M188 312v28M324 312v28"/>
+  </g>
+  <!-- 음파 -->
+  <g fill="none" stroke="#f2b134" stroke-width="18" stroke-linecap="round">
+    <path d="M372 196q18 48 0 96"/>
+  </g>
+</svg>

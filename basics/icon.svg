@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1f4e8c"/>
+  <!-- 키릴 문자 Я (선으로 그려서 글꼴과 무관하게 같은 모양) -->
+  <g fill="none" stroke="#ffffff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M330 396V116H250c-50 0-84 34-84 80s34 80 84 80h80"/>
+    <path d="M250 276L166 396"/>
+  </g>
+  <circle cx="396" cy="396" r="26" fill="#c8102e"/>
+</svg>
