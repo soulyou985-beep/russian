@@ -71,16 +71,23 @@ select{max-width:100%}
 .empty{padding:40px 16px;text-align:center;color:var(--text2)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
+.review{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:16px;padding:14px 16px;margin-top:14px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+.review .ic{font-size:26px;line-height:1}
+.review b{display:block;font-size:16px}
+.review small{font-size:13px;opacity:.9}
+.review.done{background:var(--good-bg);color:var(--good);cursor:default}
+.badge.lv{left:auto;right:14px;top:40px;background:#e6eef9;color:#1f4e8c}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Слова́! 러시아어 단어장</h1>
   <div class="sub" id="sub"></div>
+  <div id="rv"></div>
   <div class="top">
     <div class="row"><span class="label">주제</span><select id="theme"></select></div>
     <div class="row"><span class="label">범위</span>
-      <select id="scope"><option value="all">전체</option><option value="unknown">모르는 것만</option><option value="new">아직 안 본 것</option><option value="notknown">외운 것 빼고</option></select>
+      <select id="scope"><option value="due">오늘 복습할 단어</option><option value="all" selected>전체</option><option value="unknown">모르는 것만</option><option value="new">아직 안 본 것</option><option value="notknown">외운 것 빼고</option></select>
       <label class="chip"><input type="checkbox" id="shuffle" checked>섞기</label></div>
     <div class="prog"><span id="progTxt"></span><div class="bar"><i id="progBar"></i></div></div>
     <div class="tabs"><button data-mode="card" class="on">카드 학습</button><button data-mode="quiz">퀴즈</button><button data-mode="list">전체 목록</button></div>
@@ -89,9 +96,9 @@ select{max-width:100%}
   <section id="v-card">
     <div class="flash" id="flash" tabindex="0">
       <div class="flash-in">
-        <div class="face front"><span class="badge" id="fBadge"></span><span class="gtag" id="fTheme"></span>
+        <div class="face front"><span class="badge" id="fBadge"></span><span class="gtag" id="fTheme"></span><span class="badge lv" id="fLv" hidden></span>
           <div class="big ru" id="fW"></div><div class="hint">눌러서 뒤집기 (Space)</div></div>
-        <div class="face back"><span class="badge" id="bBadge"></span><span class="gtag" id="bTheme"></span>
+        <div class="face back"><span class="badge" id="bBadge"></span><span class="gtag" id="bTheme"></span><span class="badge lv" id="bLv" hidden></span>
           <div class="w ru" id="bW"></div><div class="pr" id="bPr"></div><div class="ko" id="bKo"></div>
           <button class="say" id="say">🔊 발음 듣기</button></div>
       </div>
@@ -1676,6 +1683,30 @@ let prog={}; try{prog=JSON.parse(localStorage.getItem(KEY))||{};}catch{prog={};}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog));}catch{}};
 const stOf=it=>prog[it.w]||"new";
 const ST_TXT={known:"외움",unknown:"모름",new:"안 봄"};
+
+// ---- 간격 반복 복습 (1·3·7·14·30일)
+const SKEY="ru-vocab-srs-v1", SRS_INT=[0,1,3,7,14,30];
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);};
+let SR=null; try{SR=JSON.parse(localStorage.getItem(SKEY));}catch{}
+const saveSR=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SR));}catch{}};
+if(!SR){ SR={}; const t=today(); let n=0;
+  for(const w in prog){ SR[w]= prog[w]==="unknown" ? {b:1,d:t} : {b:2,d:t+1+(n++%7)}; } saveSR(); }
+function srsReview(w,ok){
+  const t=today(), c=SR[w]||{b:0,d:t};
+  if(ok){ if(c.l!==t||c.b===0){ c.b=Math.min(5,c.b+1); c.d=t+SRS_INT[c.b]; } }
+  else { c.b=1; c.d=t+1; }
+  c.l=t; SR[w]=c; saveSR();
+}
+const isDue=it=>SR[it.w]&&SR[it.w].d<=today();
+const dueTomorrow=()=>{const t=today()+1;return ALL.filter(it=>SR[it.w]&&SR[it.w].d===t).length;};
+let seenWrong={};
+function renderReviewBanner(){
+  const n=ALL.filter(isDue).length, tm=dueTomorrow();
+  $("scope").options[0].textContent=`오늘 복습할 단어 (${n})`;
+  $("rv").innerHTML = n ? `<button class="review" id="goReview"><span class="ic">🔁</span><span><b>오늘 복습할 단어 ${n}개</b><small>잊어버리기 전에 딱 맞춰 다시 보기</small></span></button>`
+    : `<div class="review done"><span class="ic">✓</span><span><b>오늘 복습 끝!</b><small>${tm?`내일 복습할 단어 ${tm}개`:"카드나 퀴즈로 공부하면 복습 일정이 생겨요"}</small></span></div>`;
+  const g=$("goReview"); if(g) g.onclick=()=>{ $("theme").value=""; $("scope").value="due"; document.querySelector('.tabs button[data-mode=card]').click(); };
+}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1600);}
 
 $("sub").textContent=`초등학생 수준 기본 단어 ${THEMES.length}개 주제 · 총 ${ALL.length}개`;
@@ -1686,10 +1717,12 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 function pool(){const v=$("theme").value;return v===""?ALL:ALL.filter(a=>a.t===THEMES[+v]);}
 function buildDeck(){
   const sc=$("scope").value;
-  deck=pool().filter(it=>sc==="all"||(sc==="notknown"?stOf(it)!=="known":stOf(it)===sc));
+  deck=pool().filter(it=>sc==="all"||(sc==="due"?isDue(it):sc==="notknown"?stOf(it)!=="known":stOf(it)===sc));
+  seenWrong={};
   if($("shuffle").checked) shuffle(deck); idx=0;
 }
 function updateProgress(){
+  renderReviewBanner();
   const p=pool(),k=p.filter(it=>stOf(it)==="known").length,u=p.filter(it=>stOf(it)==="unknown").length;
   $("progTxt").textContent=`외움 ${k} · 모름 ${u} · 안 봄 ${p.length-k-u} / ${p.length}개`;
   $("progBar").style.width=p.length?(k/p.length*100)+"%":"0";
@@ -1713,18 +1746,30 @@ function renderCard(){
   const has=deck.length>0;
   document.querySelector("#v-card .ctrl").hidden=!has; document.querySelector("#v-card .nav").hidden=!has;
   $("flash").hidden=!has; $("cardEmpty").hidden=has;
-  if(!has){$("cardEmpty").textContent=$("scope").value==="unknown"?"‘모름’으로 표시한 단어가 없어요. 잘하고 있어요!":"선택한 범위에 단어가 없어요.";return;}
+  if(!has){$("cardEmpty").textContent=$("scope").value==="due"?`오늘 복습 끝! 🎉 내일 복습할 단어 ${dueTomorrow()}개`:$("scope").value==="unknown"?"‘모름’으로 표시한 단어가 없어요. 잘하고 있어요!":"선택한 범위에 단어가 없어요.";return;}
   const it=deck[idx];
   $("flash").classList.remove("flipped");
   $("fW").textContent=it.w; $("bW").textContent=it.w; $("bPr").textContent="["+it.pr+"]"; $("bKo").textContent=it.ko;
   $("fTheme").textContent=$("bTheme").textContent=it.t;
   badge($("fBadge"),it); badge($("bBadge"),it);
+  const lv=SR[it.w]; $("fLv").hidden=$("bLv").hidden=!lv; if(lv) $("fLv").textContent=$("bLv").textContent=`복습 ${lv.b}단계`;
   $("pos").textContent=`${idx+1} / ${deck.length}`; $("prev").disabled=idx===0;
 }
 const flip=()=>$("flash").classList.toggle("flipped");
 function move(d){if(!deck.length)return;idx=Math.min(deck.length-1,Math.max(0,idx+d));renderCard();}
 function mark(s){
   if(!deck.length)return;
+  if($("scope").value==="due"){            // 오늘 복습: 맞히면 빼고, 틀리면 뒤로 보내 다시
+    const it=deck[idx], ok=s==="known";
+    if(!ok && !$("flash").classList.contains("flipped")){ $("flash").classList.add("flipped"); return; }
+    if(!seenWrong[it.w]){ srsReview(it.w,ok); prog[it.w]=s; save(); }
+    if(ok) deck.splice(idx,1); else { seenWrong[it.w]=1; deck.push(deck.splice(idx,1)[0]); }
+    if(idx>=deck.length) idx=0;
+    updateProgress(); renderCard();
+    if(!deck.length) toast("오늘 복습 완료! 🎉");
+    return;
+  }
+  srsReview(deck[idx].w, s==="known");
   prog[deck[idx].w]=s; save(); updateProgress();
   if(idx<deck.length-1){idx++;renderCard();}
   else{renderCard();toast(`한 바퀴 끝! 외움 ${deck.filter(it=>stOf(it)==="known").length} / ${deck.length}개`);}
@@ -1759,6 +1804,7 @@ function answer(btn){
   if(!q||q.done)return; q.done=true; qStats.n++;
   const ok=btn.dataset.v===q.right;
   document.querySelectorAll("#qOpts button").forEach(b=>{if(b.dataset.v===q.right)b.classList.add("right");});
+  srsReview(q.it.w,ok);
   if(ok){qStats.ok++; if(stOf(q.it)!=="unknown") prog[q.it.w]="known";}
   else{btn.classList.add("wrong"); prog[q.it.w]="unknown";}
   $("qFb").textContent=(ok?"⭕ 정답! ":"❌ 오답 · ")+`${q.it.w} [${q.it.pr}] = ${q.it.ko}`;
@@ -1794,7 +1840,7 @@ $("list").addEventListener("click",e=>{
   const w=c.dataset.w,next={new:"known",known:"unknown",unknown:"new"}[prog[w]||"new"];
   if(next==="new")delete prog[w];else prog[w]=next; save();updateProgress();renderList();
 });
-$("resetProg").addEventListener("click",()=>{if(confirm("외움/모름 표시를 모두 지울까요?")){prog={};save();refresh();toast("초기화했어요");}});
+$("resetProg").addEventListener("click",()=>{if(confirm("외움/모름 표시를 모두 지울까요?")){prog={};save();SR={};saveSR();refresh();toast("초기화했어요");}});
 document.addEventListener("keydown",e=>{
   if(e.target.matches("select,input")||e.ctrlKey||e.metaKey||e.altKey)return;
   if(mode==="card"&&deck.length){
