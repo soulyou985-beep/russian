@@ -44,8 +44,9 @@ h1 span{color:var(--red)}
 <body>
 <main id="home">
   <h1>Русский <span>공부방</span></h1>
-  <p class="lead">기초 · 단어 · 회화를 한곳에서 공부해요</p>
+  <p class="lead">기초 · 읽기 · 단어 · 회화를 한곳에서 공부해요</p>
   <button class="app" data-app="basic"><span class="ic" style="background:#1f4e8c">Аа</span><span><b>러시아어 첫걸음</b><small>알파벳부터 기초 대화까지 8주 왕초보 과정</small></span><span class="go">›</span></button>
+  <button class="app" data-app="reading"><span class="ic" style="background:#a0611a">Чт</span><span><b>읽기 규칙</b><small>강세 · 무성음화 · ь와 ъ · 특별한 읽기 · 예시 단어 315개 · 퀴즈</small></span><span class="go">›</span></button>
   <button class="app" data-app="vocab"><span class="ic" style="background:#2f6b4f">Сл</span><span><b>러시아어 단어장</b><small>초등 수준 기본 단어 1502개 · 32개 주제 · 카드 · 퀴즈</small></span><span class="go">›</span></button>
   <button class="app" data-app="phrases"><span class="ic" style="background:#7a1f3d">Да</span><span><b>러시아어 회화 1000</b><small>상황별 기초 회화 1000문장 · 발음 중심</small></span><span class="go">›</span></button>
   <p class="note">한 번 열어 두면 인터넷 없이도 사용할 수 있어요.<br>공부 기록은 각 기기에 저장돼요.</p>
@@ -55,13 +56,13 @@ h1 span{color:var(--red)}
 <section id="view" hidden>
   <div id="bar">
     <button id="back">‹ 홈</button><span id="ttl"></span>
-    <div id="sw"><button data-app="basic">기초</button><button data-app="vocab">단어</button><button data-app="phrases">회화</button></div>
+    <div id="sw"><button data-app="basic">기초</button><button data-app="reading">읽기</button><button data-app="vocab">단어</button><button data-app="phrases">회화</button></div>
   </div>
   <div id="frames"></div>
 </section>
 
 <script>
-const APPS={basic:{t:"러시아어 첫걸음",src:"basics/"},vocab:{t:"러시아어 단어장",src:"vocab.html"},phrases:{t:"러시아어 회화",src:"phrases/"}};
+const APPS={basic:{t:"러시아어 첫걸음",src:"basics/"},reading:{t:"읽기 규칙",src:"reading.html"},vocab:{t:"러시아어 단어장",src:"vocab.html"},phrases:{t:"러시아어 회화",src:"phrases/"}};
 const frames={}, $=id=>document.getElementById(id);
 try{ localStorage.setItem("ru-basics-install-dismissed","1"); }catch(e){}
 function show(name){

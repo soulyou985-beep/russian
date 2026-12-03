@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>러시아어 읽기 규칙</title>
+<style>
+:root{--bg:#f6f7fb;--surface:#fff;--surface2:#eef0f6;--border:#e1e4ee;--text:#151821;--text2:#555b6e;--muted:#8a90a2;--accent:#a0611a;--accent-bg:#fbf1e4;--good:#13894a;--good-bg:#e5f4ec;--bad:#c23b3b;--bad-bg:#fbe8e8;--stress:#d0352b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--text2);font-size:13px}
+button{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);margin:16px 0 12px}
+.tabs button{flex:1;border:0;border-radius:0;background:transparent}
+.tabs button.on{background:var(--accent);color:#fff}
+.lessons{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.lessons::-webkit-scrollbar{display:none}
+.lessons button{flex:none;border-radius:999px;padding:6px 14px;min-height:36px;font-size:14px}
+.lessons button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:700}
+.lessons button .ok{color:var(--good);margin-left:4px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+.rules h2{font-size:18px;margin:0 0 8px}
+.rules ul{margin:0;padding-left:20px}
+.rules li{margin:4px 0}
+.rules b{color:var(--accent)}
+.ru{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+em.s{font-style:normal;color:var(--stress);font-weight:700}
+.tip{font-size:12px;color:var(--muted);margin-top:10px}
+.ex{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--border)}
+.ex:first-child{border-top:0;padding-top:0}
+.ex .w{font-size:24px;line-height:1.2}
+.ex .ko{font-size:13px;color:var(--text2);margin-left:6px}
+.ex .read{grid-column:1;font-size:15px}
+.ex .read s{color:var(--muted)}
+.ex .read .arrow{color:var(--muted);margin:0 6px}
+.ex .read b{color:var(--accent)}
+.ex .note{grid-column:1/3;font-size:13px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:4px 10px}
+.say{min-height:40px;width:44px;padding:0;font-size:18px;grid-row:1/3;grid-column:2}
+.speed{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin-bottom:12px}
+.speed button{min-height:32px;padding:2px 12px;font-size:13px;border-radius:999px}
+.speed button.on{background:var(--text);border-color:var(--text);color:#fff}
+.q{text-align:center;padding:12px 4px}
+.q .ask{font-size:14px;color:var(--text2)}
+.q .prompt{font-size:42px;line-height:1.2;padding:14px 0 6px;word-break:break-word}
+.q .ko{color:var(--text2);font-size:14px;min-height:22px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts button{min-height:56px;font-size:19px}
+.opts.ru button{font-size:26px}
+.opts button.right{background:var(--good-bg);border-color:var(--good)}
+.opts button.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.score{display:flex;justify-content:space-between;font-size:14px;color:var(--text2)}
+.fb{min-height:24px;margin-top:14px;font-size:14px;text-align:left}
+.fb .t{font-weight:700;margin-bottom:4px}
+.fb .t.ok{color:var(--good)}.fb .t.no{color:var(--bad)}
+.next{margin-top:14px;width:100%}
+.result{text-align:center;padding:24px 8px}
+.result .big{font-size:48px;font-weight:800;color:var(--accent)}
+.result p{color:var(--text2)}
+.credit{text-align:center;margin-top:28px;font-size:13px;letter-spacing:.5px;color:#9a968d;font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Чте́ние · 러시아어 읽기 규칙</h1>
+  <div class="sub">알파벳 다음 단계 — 글자를 '실제 소리'로 읽는 법 · 예시 단어 315개</div>
+
+  <div class="tabs" id="tabs">
+    <button data-m="learn" class="on">규칙 배우기</button>
+    <button data-m="quiz">발음 퀴즈</button>
+    <button data-m="stress">강세 찾기</button>
+  </div>
+  <div class="lessons" id="lessons"></div>
+  <div class="speed">말하기 속도
+    <button data-r="0.6">천천히</button><button data-r="0.9" class="on">보통</button>
+  </div>
+  <div id="main"></div>
+  <p class="credit">Designed by cK</p>
+</div>
+
+<script>
+/* r: 강세 표시된 단어(U+0301), l: 글자 그대로 읽으면, a: 실제 소리, k: 뜻, n: 설명 */
+const DATA={"stress":[{"r":"молоко́","l":"몰로코","a":"말라코","k":"우유","n":"강세는 마지막 о — 앞의 о 두 개는 '아'"},{"r":"хорошо́","l":"호로쇼","a":"하라쇼","k":"좋아요"},{"r":"Москва́","l":"모스크바","a":"마스크바","k":"모스크바"},{"r":"спаси́бо","l":"스파시보","a":"스파시바","k":"고맙습니다","n":"끝의 о는 강세가 없어서 '아'"},{"r":"окно́","l":"오크노","a":"아크노","k":"창문"},{"r":"вода́","l":"보다","a":"바다","k":"물"},{"r":"голова́","l":"골로바","a":"갈라바","k":"머리"},{"r":"до́ма","l":"도마","a":"도마","k":"집에서","n":"강세 받은 о는 그대로 '오'"},{"r":"о́чень","l":"오첸","a":"오친","k":"매우","n":"강세 없는 е는 '이'에 가깝게"},{"r":"сестра́","l":"세스트라","a":"시스트라","k":"자매"},{"r":"язы́к","l":"야즤크","a":"이즤크","k":"언어, 혀","n":"강세 없는 я도 '이'에 가깝게"},{"r":"сло́во","l":"슬로보","a":"슬로바","k":"단어"},{"r":"го́род","l":"고로드","a":"고라트","k":"도시","n":"끝의 д는 '트'(② 무성음화)"},{"r":"доро́га","l":"도로가","a":"다로가","k":"길"},{"r":"соба́ка","l":"소바카","a":"사바카","k":"개"},{"r":"пого́да","l":"포고다","a":"파고다","k":"날씨"},{"r":"по́езд","l":"포예즈드","a":"포이스트","k":"기차"},{"r":"профе́ссор","l":"프로페소르","a":"프라폐사르","k":"교수"},{"r":"ого́нь","l":"오곤","a":"아곤","k":"불"},{"r":"отве́т","l":"오트베트","a":"아트볘트","k":"대답"},{"r":"она́","l":"오나","a":"아나","k":"그녀"},{"r":"оно́","l":"오노","a":"아노","k":"그것"},{"r":"они́","l":"오니","a":"아니","k":"그들"},{"r":"пото́м","l":"포톰","a":"파톰","k":"나중에"},{"r":"пока́","l":"포카","a":"파카","k":"안녕(헤어질 때)"},{"r":"ско́ро","l":"스코로","a":"스코라","k":"곧"},{"r":"ма́ло","l":"말로","a":"말라","k":"적게"},{"r":"мно́го","l":"므노고","a":"므노가","k":"많이"},{"r":"хо́лодно","l":"홀로드노","a":"홀라드나","k":"추워요"},{"r":"тепло́","l":"테플로","a":"치플로","k":"따뜻해요"},{"r":"ве́чер","l":"베체르","a":"볘치르","k":"저녁"},{"r":"челове́к","l":"첼로베크","a":"칠라볘크","k":"사람"},{"r":"де́вочка","l":"데보치카","a":"졔바치카","k":"여자아이"},{"r":"ребёнок","l":"레뵤노크","a":"리뵤나크","k":"아이","n":"ё에는 항상 강세"},{"r":"река́","l":"레카","a":"리카","k":"강"},{"r":"село́","l":"셀로","a":"실로","k":"마을"},{"r":"весна́","l":"베스나","a":"비스나","k":"봄"},{"r":"земля́","l":"제믈랴","a":"지믈랴","k":"땅"},{"r":"мечта́","l":"메치타","a":"미치타","k":"꿈"},{"r":"телефо́н","l":"텔레폰","a":"칠리폰","k":"전화"},{"r":"янва́рь","l":"얀바르","a":"인바르","k":"1월"},{"r":"яйцо́","l":"야이초","a":"이이초","k":"달걀"},{"r":"о́зеро","l":"오제로","a":"오지라","k":"호수"},{"r":"сапоги́","l":"사포기","a":"사파기","k":"장화"},{"r":"кора́бль","l":"코라블","a":"카라블","k":"배(선박)"},{"r":"коро́ва","l":"코로바","a":"카로바","k":"소"},{"r":"ворота́","l":"보로타","a":"바라타","k":"대문"},{"r":"боло́то","l":"볼로토","a":"발로타","k":"늪"},{"r":"о́блако","l":"오블라코","a":"오블라카","k":"구름"},{"r":"я́блоко","l":"야블로코","a":"야블라카","k":"사과"},{"r":"ко́локол","l":"콜로콜","a":"콜라칼","k":"종"},{"r":"помидо́р","l":"포미도르","a":"파미도르","k":"토마토"},{"r":"огуре́ц","l":"오구레츠","a":"아구례츠","k":"오이"},{"r":"морко́вь","l":"모르코브","a":"마르코피","k":"당근"},{"r":"горо́х","l":"고로흐","a":"가로흐","k":"완두콩"},{"r":"молодо́й","l":"몰로도이","a":"말라도이","k":"젊은"},{"r":"хоро́ший","l":"호로쉬이","a":"하로쉬","k":"좋은"},{"r":"большо́й","l":"볼쇼이","a":"발쇼이","k":"큰"},{"r":"пло́хо","l":"플로호","a":"플로하","k":"나빠요"},{"r":"говори́ть","l":"고보리트","a":"가바리치","k":"말하다"},{"r":"по-ру́сски","l":"포루스스키","a":"파루스키","k":"러시아어로"},{"r":"поня́тно","l":"포냐트노","a":"파냐트나","k":"알겠어요"},{"r":"извини́те","l":"이즈비니테","a":"이즈비니쳬","k":"실례합니다"},{"r":"до свида́ния","l":"도 스비다니야","a":"다 스비다니야","k":"안녕히 가세요"},{"r":"сейча́с","l":"세이차스","a":"시차스","k":"지금"},{"r":"тепе́рь","l":"테페르","a":"치폐르","k":"이제"},{"r":"всегда́","l":"브세그다","a":"프시그다","k":"항상"},{"r":"когда́","l":"코그다","a":"카그다","k":"언제"},{"r":"отку́да","l":"오트쿠다","a":"아트쿠다","k":"어디에서"},{"r":"почему́","l":"포체무","a":"파치무","k":"왜"},{"r":"ещё","l":"예쉬오","a":"이쑈","k":"아직, 더"},{"r":"неде́ля","l":"네델랴","a":"니졜랴","k":"일주일"},{"r":"понеде́льник","l":"포네델니크","a":"파니졜니크","k":"월요일"},{"r":"воскресе́нье","l":"보스크레세니예","a":"바스크리셰니예","k":"일요일"},{"r":"октя́брь","l":"오크탸브르","a":"아크탸브르","k":"10월"},{"r":"ноя́брь","l":"노야브르","a":"나야브르","k":"11월"},{"r":"моро́женое","l":"모로제노예","a":"마로즈나예","k":"아이스크림"},{"r":"шокола́д","l":"쇼콜라드","a":"샤칼라트","k":"초콜릿"},{"r":"пробле́ма","l":"프로블레마","a":"프라블례마","k":"문제"},{"r":"полови́на","l":"폴로비나","a":"팔라비나","k":"절반"},{"r":"зе́ркало","l":"제르칼로","a":"졔르칼라","k":"거울"},{"r":"вопро́с","l":"보프로스","a":"바프로스","k":"질문"},{"r":"о́сень","l":"오센","a":"오신","k":"가을"},{"r":"оде́жда","l":"오데즈다","a":"아졔즈다","k":"옷"},{"r":"обе́д","l":"오베드","a":"아볘트","k":"점심"}],"devoice":[{"r":"хлеб","l":"흘레브","a":"흘례프","k":"빵","n":"끝의 б → п"},{"r":"зуб","l":"주브","a":"주프","k":"이(치아)"},{"r":"друг","l":"드루그","a":"드루크","k":"친구","n":"끝의 г → к"},{"r":"год","l":"고드","a":"고트","k":"해, 년","n":"끝의 д → т"},{"r":"гото́в","l":"고토브","a":"가토프","k":"준비됐어","n":"끝의 в → ф"},{"r":"нож","l":"노쥐","a":"노쉬","k":"칼","n":"끝의 ж → ш"},{"r":"раз","l":"라즈","a":"라스","k":"번, 회","n":"끝의 з → с"},{"r":"ло́дка","l":"로드카","a":"로트카","k":"보트","n":"무성음 к 앞의 д → т"},{"r":"ска́зка","l":"스카즈카","a":"스카스카","k":"동화","n":"무성음 к 앞의 з → с"},{"r":"за́втра","l":"자브트라","a":"자프트라","k":"내일","n":"무성음 т 앞의 в → ф"},{"r":"вокза́л","l":"보크잘","a":"바그잘","k":"기차역","n":"반대 방향! 유성음 з 앞의 к → г"},{"r":"клуб","l":"클루브","a":"클루프","k":"클럽"},{"r":"гриб","l":"그리브","a":"그리프","k":"버섯"},{"r":"дуб","l":"두브","a":"두프","k":"참나무"},{"r":"столб","l":"스톨브","a":"스톨프","k":"기둥"},{"r":"сад","l":"사드","a":"사트","k":"정원"},{"r":"лёд","l":"료드","a":"료트","k":"얼음"},{"r":"мёд","l":"묘드","a":"묘트","k":"꿀"},{"r":"сосе́д","l":"소세드","a":"사셰트","k":"이웃"},{"r":"велосипе́д","l":"벨로시페드","a":"빌라시폐트","k":"자전거"},{"r":"заво́д","l":"자보드","a":"자보트","k":"공장"},{"r":"наро́д","l":"나로드","a":"나로트","k":"민족, 사람들"},{"r":"вперёд","l":"브페료드","a":"프피료트","k":"앞으로","n":"в → ф, д → т 두 번 바뀜"},{"r":"снег","l":"스네그","a":"스녜크","k":"눈(날씨)"},{"r":"бе́рег","l":"베레그","a":"볘리크","k":"기슭"},{"r":"луг","l":"루그","a":"루크","k":"초원"},{"r":"круг","l":"크루그","a":"크루크","k":"원"},{"r":"юг","l":"유그","a":"유크","k":"남쪽"},{"r":"о́стров","l":"오스트로브","a":"오스트라프","k":"섬"},{"r":"кровь","l":"크로브","a":"크로피","k":"피","n":"끝의 вь → '피'"},{"r":"любо́вь","l":"류보브","a":"류보피","k":"사랑"},{"r":"бровь","l":"브로브","a":"브로피","k":"눈썹"},{"r":"здоро́в","l":"즈도로브","a":"즈다로프","k":"건강한"},{"r":"Ивано́в","l":"이바노브","a":"이바노프","k":"이바노프(성)"},{"r":"Че́хов","l":"체호브","a":"체하프","k":"체호프(작가)"},{"r":"муж","l":"무쥐","a":"무쉬","k":"남편"},{"r":"пляж","l":"플랴쥐","a":"플랴쉬","k":"해변"},{"r":"эта́ж","l":"에타쥐","a":"에타쉬","k":"층"},{"r":"бага́ж","l":"바가쥐","a":"바가쉬","k":"짐"},{"r":"гара́ж","l":"가라쥐","a":"가라쉬","k":"차고"},{"r":"ёж","l":"요쥐","a":"요쉬","k":"고슴도치"},{"r":"моро́з","l":"모로즈","a":"마로스","k":"강추위"},{"r":"глаз","l":"글라즈","a":"글라스","k":"눈(신체)"},{"r":"расска́з","l":"라스스카즈","a":"라스카스","k":"이야기"},{"r":"зака́з","l":"자카즈","a":"자카스","k":"주문"},{"r":"газ","l":"가즈","a":"가스","k":"가스"},{"r":"ло́жка","l":"로쥐카","a":"로쉬카","k":"숟가락"},{"r":"кни́жка","l":"크니쥐카","a":"크니쉬카","k":"작은 책"},{"r":"ры́бка","l":"릐브카","a":"릐프카","k":"작은 물고기"},{"r":"ю́бка","l":"유브카","a":"유프카","k":"치마"},{"r":"во́дка","l":"보드카","a":"보트카","k":"보드카"},{"r":"вход","l":"브호드","a":"프호트","k":"입구"},{"r":"вкус","l":"브쿠스","a":"프쿠스","k":"맛"},{"r":"всё","l":"브쇼","a":"프쇼","k":"모두, 전부"},{"r":"вчера́","l":"브체라","a":"프치라","k":"어제"},{"r":"ла́вка","l":"라브카","a":"라프카","k":"가게, 벤치"},{"r":"остано́вка","l":"오스타노브카","a":"아스타노프카","k":"정류장"},{"r":"ре́дко","l":"레드코","a":"례트카","k":"드물게"},{"r":"сла́дкий","l":"슬라드키이","a":"슬라트키","k":"달콤한"},{"r":"у́зкий","l":"우즈키이","a":"우스키","k":"좁은"},{"r":"бли́зко","l":"블리즈코","a":"블리스카","k":"가까이"},{"r":"ни́зко","l":"니즈코","a":"니스카","k":"낮게"},{"r":"коро́бка","l":"코로브카","a":"카로프카","k":"상자"},{"r":"сапо́г","l":"사포그","a":"사포크","k":"장화 한 짝"},{"r":"пиро́г","l":"피로그","a":"피로크","k":"파이"},{"r":"утю́г","l":"우튜그","a":"우츄크","k":"다리미"},{"r":"рука́в","l":"루카브","a":"루카프","k":"소매"},{"r":"прав","l":"프라브","a":"프라프","k":"옳다"},{"r":"гвоздь","l":"그보즈드","a":"그보스치","k":"못"},{"r":"ло́шадь","l":"로샤드","a":"로샤치","k":"말(동물)"},{"r":"медве́дь","l":"메드베드","a":"미드볘치","k":"곰"},{"r":"футбо́л","l":"푸트볼","a":"푸드볼","k":"축구","n":"반대 방향! 유성음 б 앞의 т → д"},{"r":"сда́ча","l":"스다차","a":"즈다차","k":"거스름돈","n":"유성음 д 앞의 с → з"},{"r":"сде́лать","l":"스델라트","a":"즈졜라치","k":"하다(완료)"},{"r":"сдать","l":"스다트","a":"즈다치","k":"제출하다"},{"r":"про́сьба","l":"프로스바","a":"프로즈바","k":"부탁"},{"r":"экза́мен","l":"에크자멘","a":"이그자민","k":"시험"},{"r":"анекдо́т","l":"아네크도트","a":"아니그도트","k":"우스개 이야기"},{"r":"отда́ть","l":"오트다트","a":"아다치","k":"돌려주다","n":"т가 д 앞에서 д가 되어 하나로 이어짐"}],"soft":[{"r":"брат","l":"브라트","a":"브라트","k":"형제","n":"ь가 없으니 딱딱하게 끝내요"},{"r":"брать","l":"브라트","a":"브라치","k":"가지다","n":"брат(형제)와 ь 하나 차이"},{"r":"мать","l":"마트","a":"마치","k":"어머니"},{"r":"день","l":"덴","a":"졘","k":"날, 낮","n":"е 앞의 д가 부드러워져요"},{"r":"нет","l":"네트","a":"녜트","k":"아니요"},{"r":"ле́то","l":"레토","a":"례타","k":"여름"},{"r":"мя́со","l":"먀소","a":"먀사","k":"고기"},{"r":"семья́","l":"셈야","a":"시미야","k":"가족","n":"ь에서 끊고 я를 따로 '야'"},{"r":"пла́тье","l":"플라트예","a":"플라치예","k":"원피스"},{"r":"подъе́зд","l":"포드예즈드","a":"파드예스트","k":"(건물) 출입구","n":"ъ에서 끊고 '예'"},{"r":"съесть","l":"스예스트","a":"스예스치","k":"먹어 치우다"},{"r":"пять","l":"퍄트","a":"퍄치","k":"5"},{"r":"шесть","l":"셰스트","a":"셰스치","k":"6"},{"r":"семь","l":"셈","a":"솀","k":"7"},{"r":"во́семь","l":"보셈","a":"보심","k":"8"},{"r":"де́вять","l":"데뱌트","a":"졔비치","k":"9"},{"r":"де́сять","l":"데샤트","a":"졔시치","k":"10"},{"r":"жить","l":"쥐트","a":"즤치","k":"살다","n":"ж 뒤의 и는 '의'"},{"r":"быть","l":"븨트","a":"븨치","k":"이다, 있다"},{"r":"есть","l":"예스트","a":"예스치","k":"먹다; 있다"},{"r":"пить","l":"피트","a":"피치","k":"마시다"},{"r":"спать","l":"스파트","a":"스파치","k":"자다"},{"r":"знать","l":"즈나트","a":"즈나치","k":"알다"},{"r":"писа́ть","l":"피사트","a":"피사치","k":"쓰다"},{"r":"чита́ть","l":"치타트","a":"치타치","k":"읽다"},{"r":"игра́ть","l":"이그라트","a":"이그라치","k":"놀다"},{"r":"слу́шать","l":"슬루샤트","a":"슬루샤치","k":"듣다"},{"r":"гуля́ть","l":"굴랴트","a":"굴랴치","k":"산책하다"},{"r":"тётя","l":"툐탸","a":"쵸챠","k":"이모, 고모"},{"r":"дя́дя","l":"댜댜","a":"쟈쟈","k":"삼촌"},{"r":"де́ти","l":"데티","a":"졔치","k":"아이들"},{"r":"лю́ди","l":"류디","a":"류지","k":"사람들"},{"r":"сиде́ть","l":"시데트","a":"시졔치","k":"앉아 있다"},{"r":"объявле́ние","l":"오브야블레니예","a":"아브이블례니예","k":"공고, 광고"},{"r":"объе́кт","l":"오브예크트","a":"아브예크트","k":"대상"},{"r":"отъе́зд","l":"오트예즈드","a":"아트예스트","k":"출발"},{"r":"въезд","l":"브예즈드","a":"브예스트","k":"진입로"},{"r":"подъём","l":"포드욤","a":"파드욤","k":"오르막, 기상"},{"r":"объясни́ть","l":"오브야스니트","a":"아브이스니치","k":"설명하다"},{"r":"бельё","l":"벨료","a":"빌리요","k":"빨랫감"},{"r":"статья́","l":"스타트야","a":"스타치야","k":"기사(글)"},{"r":"друзья́","l":"드루즈야","a":"드루지야","k":"친구들"},{"r":"бра́тья","l":"브라트야","a":"브라치야","k":"형제들"},{"r":"свинья́","l":"스빈야","a":"스비니야","k":"돼지"},{"r":"судья́","l":"수드야","a":"수지야","k":"판사"},{"r":"ли́стья","l":"리스트야","a":"리스치야","k":"나뭇잎들"},{"r":"сту́лья","l":"스툴야","a":"스툴리야","k":"의자들"},{"r":"не́бо","l":"네보","a":"녜바","k":"하늘"},{"r":"нельзя́","l":"넬쟈","a":"닐쟈","k":"안 돼요"},{"r":"весь","l":"베스","a":"볘시","k":"전부의"},{"r":"здесь","l":"즈데스","a":"즈졔시","k":"여기"},{"r":"гусь","l":"구스","a":"구시","k":"거위"},{"r":"лось","l":"로스","a":"로시","k":"엘크(사슴)"},{"r":"ме́сто","l":"메스토","a":"몌스타","k":"자리"},{"r":"ве́тер","l":"베테르","a":"볘치르","k":"바람"},{"r":"те́ло","l":"텔로","a":"쳴라","k":"몸"},{"r":"учи́тель","l":"우치텔","a":"우치칠","k":"선생님"},{"r":"писа́тель","l":"피사텔","a":"피사칠","k":"작가"},{"r":"роди́тели","l":"로디텔리","a":"라지칠리","k":"부모님"},{"r":"слова́рь","l":"슬로바르","a":"슬라바르","k":"사전"},{"r":"кость","l":"코스트","a":"코스치","k":"뼈"},{"r":"часть","l":"차스트","a":"차스치","k":"부분"},{"r":"но́вость","l":"노보스트","a":"노바스치","k":"소식"},{"r":"ра́дость","l":"라도스트","a":"라다스치","k":"기쁨"},{"r":"крова́ть","l":"크로바트","a":"크라바치","k":"침대"},{"r":"письмо́","l":"피스모","a":"피시모","k":"편지"},{"r":"ме́бель","l":"메벨","a":"몌빌","k":"가구"},{"r":"дверь","l":"드베르","a":"드볘르","k":"문"},{"r":"зверь","l":"즈베르","a":"즈볘르","k":"짐승"},{"r":"ведь","l":"베드","a":"볘치","k":"~잖아요(강조)"},{"r":"де́ло","l":"델로","a":"졜라","k":"일"},{"r":"де́ньги","l":"덴기","a":"졘기","k":"돈"},{"r":"ти́хо","l":"티호","a":"치하","k":"조용히"},{"r":"дива́н","l":"디반","a":"지반","k":"소파"},{"r":"тетра́дь","l":"테트라드","a":"치트라치","k":"공책"},{"r":"тигр","l":"티그르","a":"치그르","k":"호랑이"}],"special":[{"r":"его́","l":"예고","a":"이보","k":"그의, 그를","n":"г → в"},{"r":"сего́дня","l":"세고드냐","a":"시보드냐","k":"오늘","n":"г → в, 강세 없는 е는 '이'"},{"r":"что","l":"치토","a":"쉬토","k":"무엇","n":"ч → '쉬'"},{"r":"коне́чно","l":"코네치노","a":"까녜쉬나","k":"물론","n":"чн → '쉬ㄴ'"},{"r":"здра́вствуйте","l":"즈드라브스트부이테","a":"즈드라스트부이쳬","k":"안녕하세요","n":"첫 번째 в는 소리 안 남"},{"r":"со́лнце","l":"솔른체","a":"손체","k":"해, 태양","n":"л은 소리 안 남"},{"r":"пра́здник","l":"프라즈드니크","a":"프라즈니크","k":"명절, 축제","n":"д는 소리 안 남"},{"r":"учи́ться","l":"우치트샤","a":"우치짜","k":"공부하다","n":"-ться → '짜'"},{"r":"сча́стье","l":"스차스티예","a":"쌰스치예","k":"행복","n":"сч → щ('쒸')"},{"r":"мужчи́на","l":"무쥐치나","a":"무쒸나","k":"남자","n":"жч → щ('쒸')"},{"r":"кого́","l":"코고","a":"카보","k":"누구를","n":"г → в"},{"r":"того́","l":"토고","a":"타보","k":"그것의","n":"г → в"},{"r":"всего́","l":"브세고","a":"프시보","k":"모두의, 총","n":"г → в"},{"r":"ничего́","l":"니체고","a":"니치보","k":"괜찮아요; 아무것도","n":"г → в"},{"r":"моего́","l":"모예고","a":"마이보","k":"나의","n":"г → в"},{"r":"твоего́","l":"트보예고","a":"트바이보","k":"너의","n":"г → в"},{"r":"своего́","l":"스보예고","a":"스바이보","k":"자기의","n":"г → в"},{"r":"э́того","l":"에토고","a":"에타바","k":"이것의","n":"г → в"},{"r":"но́вого","l":"노보고","a":"노바바","k":"새로운 것의","n":"г → в"},{"r":"хоро́шего","l":"호로셰고","a":"하로쉬바","k":"좋은 것의","n":"г → в"},{"r":"большо́го","l":"볼쇼고","a":"발쇼바","k":"큰 것의","n":"г → в"},{"r":"друго́го","l":"드루고고","a":"드루고바","k":"다른 것의","n":"첫 г는 그대로, 끝 -го만 '바'"},{"r":"пе́рвого","l":"페르보고","a":"폐르바바","k":"첫 번째의","n":"г → в"},{"r":"второ́го","l":"브토로고","a":"프타로바","k":"두 번째의","n":"г → в"},{"r":"ру́сского","l":"루스스코고","a":"루스카바","k":"러시아의","n":"г → в"},{"r":"бе́лого","l":"벨로고","a":"볠라바","k":"흰 것의","n":"г → в"},{"r":"како́го","l":"카코고","a":"카코바","k":"어떤 것의","n":"г → в"},{"r":"лёгкий","l":"료그키이","a":"료흐키","k":"가벼운","n":"к 앞의 г는 '흐'"},{"r":"мя́гкий","l":"먀그키이","a":"먀흐키","k":"부드러운","n":"к 앞의 г는 '흐'"},{"r":"Бог","l":"보그","a":"보흐","k":"신","n":"끝의 г가 '흐'로 나는 특별한 단어"},{"r":"ле́гче","l":"레그체","a":"례흐치","k":"더 쉽게","n":"ч 앞의 г는 '흐'"},{"r":"что́бы","l":"치토븨","a":"쉬토븨","k":"~하기 위해","n":"ч → '쉬'"},{"r":"ничто́","l":"니치토","a":"니쉬토","k":"아무것도 (아니다)","n":"ч → '쉬'"},{"r":"что́-то","l":"치토토","a":"쉬타타","k":"무언가","n":"ч → '쉬'"},{"r":"ску́чно","l":"스쿠치노","a":"스쿠쉬나","k":"지루해요","n":"чн → '쉬ㄴ'"},{"r":"наро́чно","l":"나로치노","a":"나로쉬나","k":"일부러","n":"чн → '쉬ㄴ'"},{"r":"яи́чница","l":"야이치니차","a":"이이쉬니차","k":"계란 프라이","n":"чн → '쉬ㄴ'"},{"r":"занима́ться","l":"자니마트샤","a":"자니마짜","k":"공부하다, 운동하다","n":"-ться → '짜'"},{"r":"улыба́ться","l":"울릐바트샤","a":"울릐바짜","k":"미소 짓다","n":"-ться → '짜'"},{"r":"смея́ться","l":"스메야트샤","a":"스미야짜","k":"웃다","n":"-ться → '짜'"},{"r":"нра́вится","l":"느라비트샤","a":"느라비짜","k":"마음에 들다","n":"-тся → '짜'"},{"r":"ка́жется","l":"카제트샤","a":"카즤짜","k":"~인 것 같다","n":"-тся → '짜'"},{"r":"называ́ется","l":"나즤바예트샤","a":"나즤바이짜","k":"~라고 부른다","n":"-тся → '짜'"},{"r":"начина́ется","l":"나치나예트샤","a":"나치나이짜","k":"시작된다","n":"-тся → '짜'"},{"r":"одева́ться","l":"오데바트샤","a":"아지바짜","k":"옷을 입다","n":"-ться → '짜'"},{"r":"просыпа́ться","l":"프로싀파트샤","a":"프라싀파짜","k":"잠에서 깨다","n":"-ться → '짜'"},{"r":"встреча́ться","l":"브스트레차트샤","a":"프스트리차짜","k":"만나다","n":"-ться → '짜'"},{"r":"боя́ться","l":"보야트샤","a":"바야짜","k":"무서워하다","n":"-ться → '짜'"},{"r":"сади́ться","l":"사디트샤","a":"사지짜","k":"앉다","n":"-ться → '짜'"},{"r":"находи́ться","l":"나호디트샤","a":"나하지짜","k":"있다(위치)","n":"-ться → '짜'"},{"r":"верну́ться","l":"베르누트샤","a":"비르누짜","k":"돌아오다","n":"-ться → '짜'"},{"r":"счёт","l":"스쵸트","a":"쑈트","k":"계산서","n":"сч → щ('쒸')"},{"r":"счита́ть","l":"스치타트","a":"쒸타치","k":"세다, 여기다","n":"сч → щ('쒸')"},{"r":"счастли́вый","l":"스차스틀리브이","a":"쒸슬리브","k":"행복한","n":"сч → щ, т는 소리 안 남"},{"r":"перево́дчик","l":"페레보드치크","a":"피리보치크","k":"통역사","n":"дч → ч 하나로"},{"r":"изво́зчик","l":"이즈보즈치크","a":"이즈보쒸크","k":"마부","n":"зч → щ('쒸')"},{"r":"расска́зчик","l":"라스스카즈치크","a":"라스카쒸크","k":"이야기꾼","n":"зч → щ('쒸')"},{"r":"чу́вство","l":"추브스트보","a":"추스트바","k":"느낌","n":"첫 в는 소리 안 남"},{"r":"по́здно","l":"포즈드노","a":"포즈나","k":"늦게","n":"д는 소리 안 남"},{"r":"се́рдце","l":"세르드체","a":"셰르체","k":"심장","n":"д는 소리 안 남"},{"r":"ле́стница","l":"레스트니차","a":"례스니차","k":"계단","n":"т는 소리 안 남"},{"r":"че́стный","l":"체스트늬이","a":"체스늬","k":"정직한","n":"т는 소리 안 남"},{"r":"гру́стный","l":"그루스트늬이","a":"그루스늬","k":"슬픈","n":"т는 소리 안 남"},{"r":"ме́стный","l":"메스트늬이","a":"몌스늬","k":"지역의","n":"т는 소리 안 남"},{"r":"изве́стный","l":"이즈베스트늬이","a":"이즈볘스늬","k":"유명한","n":"т는 소리 안 남"},{"r":"ра́достный","l":"라도스트늬이","a":"라다스늬","k":"기쁜","n":"т는 소리 안 남"},{"r":"двена́дцать","l":"드베나드차트","a":"드비나차치","k":"12","n":"дц → ц 하나로"},{"r":"пятна́дцать","l":"퍄트나드차트","a":"피트나차치","k":"15","n":"дц → ц 하나로"},{"r":"два́дцать","l":"드바드차트","a":"드바차치","k":"20","n":"дц → ц 하나로"},{"r":"три́дцать","l":"트리드차트","a":"트리차치","k":"30","n":"дц → ц 하나로"},{"r":"жизнь","l":"쥐즌","a":"즤즌","k":"삶","n":"ж 뒤의 и는 '의'"},{"r":"маши́на","l":"마쉬나","a":"마싀나","k":"자동차","n":"ш 뒤의 и는 '의'"},{"r":"цирк","l":"치르크","a":"츼르크","k":"서커스","n":"ц 뒤의 и는 '의'"},{"r":"пожа́луйста","l":"포잘루이스타","a":"파잘라스타","k":"부탁해요; 천만에요","n":"уй가 거의 들리지 않아요"},{"r":"дождь","l":"도쥐드","a":"도쉬치","k":"비","n":"ждь가 '쉬치'처럼"}]};
+
+const LESSONS=[
+{id:"stress",t:"① 강세와 모음 약화",
+ rules:`<h2>① 강세와 모음 약화</h2><ul>
+ <li>러시아어 단어에는 <b>강세가 하나</b> 있어요. 교재에서는 모음 위에 ́ 표시를 해 주지만, 실제 책이나 간판에는 표시가 없어요.</li>
+ <li>강세 받은 모음만 <b>또렷하고 길게</b>, 나머지 모음은 약하고 짧게 읽어요.</li>
+ <li>강세가 없는 <span class="ru">о</span>는 <b>'아'</b>처럼 소리 나요.</li>
+ <li>강세가 없는 <span class="ru">е · я</span>는 <b>'이'</b>에 가깝게 소리 나요.</li>
+ <li><span class="ru">ё</span>에는 언제나 강세가 있어요.</li></ul>
+ <div class="tip">빨간 글자가 강세 받는 모음이에요. 새 단어는 강세 위치까지 같이 외우세요.</div>`,
+ items:DATA.stress},
+{id:"devoice",t:"② 무성음화",
+ rules:`<h2>② 무성음화 — 끝소리가 바뀌어요</h2><ul>
+ <li>단어 <b>맨 끝</b>의 유성 자음은 짝이 되는 무성 자음으로 소리 나요.<br>
+ <span class="ru">б→п · в→ф · г→к · д→т · ж→ш · з→с</span></li>
+ <li><b>무성 자음 앞</b>에서도 똑같이 바뀌어요. (<span class="ru">ло́дка</span> → 로<b>트</b>카)</li>
+ <li>반대로 무성 자음이 <b>유성 자음 앞</b>에 오면 유성음이 돼요. (<span class="ru">вокза́л</span> → 바<b>그</b>잘)</li></ul>
+ <div class="tip">한국어에서 '부엌'이 [부억]이 되는 것처럼, 끝소리가 자연스럽게 약해진다고 생각하면 돼요.</div>`,
+ items:DATA.devoice},
+{id:"soft",t:"③ ь · ъ와 부드러운 자음",
+ rules:`<h2>③ ь · ъ와 부드러운 자음</h2><ul>
+ <li><span class="ru">ь</span>(연음 부호)는 소리가 없어요. 앞 자음을 혀를 '이' 자리에 두고 <b>부드럽게</b> 읽으라는 표시예요.</li>
+ <li><span class="ru">е · ё · ю · я · и</span> 앞의 자음도 부드러워져요. (<span class="ru">нет</span> → <b>녜</b>트)</li>
+ <li><span class="ru">ь</span>나 <span class="ru">ъ</span> 뒤에 <span class="ru">е · ё · ю · я</span>가 오면 <b>끊어서</b> '예·요·유·야'로 읽어요.</li>
+ <li><span class="ru">ъ</span>(경음 부호)도 소리는 없고, 앞 자음과 뒤 모음을 <b>떼어 놓는</b> 역할만 해요.</li></ul>
+ <div class="tip">부드러운 자음은 한글로 정확히 쓰기 어려워요. 🔊로 꼭 들어 보세요.</div>`,
+ items:DATA.soft},
+{id:"special",t:"④ 특별한 읽기",
+ rules:`<h2>④ 꼭 알아야 할 특별한 읽기</h2><ul>
+ <li><span class="ru">-ого / -его</span>의 <span class="ru">г</span>는 <b>'в(브)'</b>로 읽어요. (<span class="ru">его́, сего́дня</span>)</li>
+ <li><span class="ru">что</span>, <span class="ru">коне́чно</span>처럼 <span class="ru">чт · чн</span>의 <span class="ru">ч</span>는 <b>'쉬'</b>로 읽는 단어가 있어요.</li>
+ <li><span class="ru">-тся / -ться</span>는 한 덩어리로 <b>'짜'</b>처럼 읽어요.</li>
+ <li><span class="ru">сч · жч</span>는 <span class="ru">щ</span>처럼 <b>'쒸'</b>로 읽어요.</li>
+ <li><b>소리 안 나는 자음</b>: <span class="ru">здра<b>в</b>ствуйте, со<b>л</b>нце, праз<b>д</b>ник</span></li></ul>
+ <div class="tip">자주 쓰는 단어들이라 통째로 소리를 외워 두면 편해요.</div>`,
+ items:DATA.special}
+];
+const ALL={id:"all",t:"전체",items:LESSONS.flatMap(L=>L.items)};
+const VOW="аеёиоуыэюяАЕЁИОУЫЭЮЯ", ACC="́";
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plain=s=>s.replace(/́/g,"");
+function mark(r){ // 강세 모음을 빨간색으로
+  let h=esc(r).replace(/(.)́/g,'<em class="s">$1</em>');
+  if(!r.includes(ACC)) h=h.replace(/([ёЁ])/,'<em class="s">$1</em>');
+  return h;
+}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+
+/* 오답 만들기: 글자 그대로 읽은 소리 + 실제 소리를 한 군데만 살짝 바꾼 소리 */
+const VMAP={0:8,8:0,20:5,5:20,7:20,2:12,12:2,19:20}, IMAP={17:7,7:17,16:3,3:16,15:0,0:15,9:12,12:9,14:16,13:14,10:9};
+function variants(s){
+  const out=[];
+  [...s].forEach((ch,i)=>{
+    const c=ch.charCodeAt(0)-0xAC00; if(c<0||c>11171) return;
+    const ini=Math.floor(c/588), med=Math.floor(c%588/28), fin=c%28;
+    const mk=(a,b)=>s.slice(0,i)+String.fromCharCode(0xAC00+a*588+b*28+fin)+s.slice(i+1);
+    if(med in VMAP) out.push(mk(ini,VMAP[med]));
+    if(ini in IMAP) out.push(mk(IMAP[ini],med));
+  });
+  return out;
+}
+function wrongs(it){
+  const w=[]; if(it.l!==it.a) w.push(it.l);
+  for(const v of shuffle(variants(it.a))){ if(w.length>=2) break; if(v!==it.a&&!w.includes(v)) w.push(v); }
+  return w;
+}
+
+/* 저장 */
+let S={};
+try{S=JSON.parse(localStorage.getItem("ru-reading-v1"))||{};}catch(e){}
+S.best=S.best||{}; S.rate=S.rate||0.9;
+const save=()=>{try{localStorage.setItem("ru-reading-v1",JSON.stringify(S));}catch(e){}};
+
+/* 음성 */
+let voice=null;
+function pickVoice(){voice=speechSynthesis.getVoices().find(v=>/^ru/i.test(v.lang))||null;}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(t){
+  if(!("speechSynthesis" in window)) return alert("이 브라우저는 음성 재생을 지원하지 않아요");
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(plain(t)); u.lang="ru-RU"; u.rate=S.rate; if(voice) u.voice=voice;
+  speechSynthesis.speak(u);
+}
+document.querySelectorAll(".speed button").forEach(b=>{
+  b.classList.toggle("on",+b.dataset.r===S.rate);
+  b.onclick=()=>{S.rate=+b.dataset.r;save();document.querySelectorAll(".speed button").forEach(x=>x.classList.toggle("on",x===b));};
+});
+
+/* 화면 상태 */
+let mode="learn", cur=S.lesson||"stress";
+function lessonBar(){
+  const list=mode==="learn"?LESSONS:[ALL,...LESSONS];
+  if(mode==="stress"){ $("lessons").hidden=true; return; }
+  $("lessons").hidden=false;
+  if(!list.find(L=>L.id===cur)) cur=list[0].id;
+  $("lessons").innerHTML=list.map(L=>{
+    const ok=S.best[L.id]>=80?'<span class="ok">✓</span>':"";
+    return `<button data-l="${L.id}" class="${L.id===cur?"on":""}">${L.t}${ok}</button>`;
+  }).join("");
+  $("lessons").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.l;S.lesson=cur;save();render();});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  mode=b.dataset.m; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b)); render();
+});
+function render(){ lessonBar(); speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();
+  if(mode==="learn") learn(); else if(mode==="quiz") startQuiz(); else startStress(); scrollTo(0,0); }
+
+/* 규칙 배우기 */
+function learn(){
+  const L=LESSONS.find(x=>x.id===cur);
+  $("main").innerHTML=`<div class="card rules">${L.rules}</div>
+  <div class="card"><div class="sub" style="margin-bottom:8px">예시 단어 ${L.items.length}개</div>${L.items.map((it,i)=>`
+    <div class="ex">
+      <div><span class="w ru">${mark(it.r)}</span><span class="ko">${esc(it.k)}</span></div>
+      <button class="say" data-i="${i}" aria-label="발음 듣기">🔊</button>
+      <div class="read">${it.l===it.a?`<b>${esc(it.a)}</b>`:`<s>${esc(it.l)}</s><span class="arrow">→</span><b>${esc(it.a)}</b>`}</div>
+      ${it.n?`<div class="note">${esc(it.n)}</div>`:""}
+    </div>`).join("")}
+    <div class="tip">줄 그은 글자는 '글자 그대로' 읽었을 때, 굵은 글자는 실제 소리예요. 한글은 비슷한 소리일 뿐이니 🔊 발음을 기준으로 따라 하세요.</div>
+    <button class="primary next" id="goQuiz">이 규칙으로 퀴즈 풀기 →</button>
+  </div>`;
+  $("main").querySelectorAll(".say").forEach(b=>b.onclick=()=>speak(L.items[b.dataset.i].r));
+  $("goQuiz").onclick=()=>{mode="quiz";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.m==="quiz"));render();};
+}
+
+/* 발음 퀴즈 */
+let Q=null;
+function startQuiz(){
+  const L=cur==="all"?ALL:LESSONS.find(x=>x.id===cur);
+  Q={id:L.id,list:shuffle([...L.items]).slice(0,10),i:0,ok:0};
+  showQ();
+}
+function showQ(){
+  if(Q.i>=Q.list.length) return result(Q.id,Q.ok,Q.list.length,startQuiz);
+  const it=Q.list[Q.i], opts=shuffle([it.a,...wrongs(it)]);
+  $("main").innerHTML=`<div class="card q">
+    <div class="score"><span>${Q.i+1} / ${Q.list.length}</span><span>맞힘 ${Q.ok}</span></div>
+    <div class="ask">실제로는 어떻게 소리 날까요?</div>
+    <div class="prompt ru">${mark(it.r)}</div>
+    <div class="ko">${esc(it.k)}</div>
+    <div class="opts">${opts.map(o=>`<button>${esc(o)}</button>`).join("")}</div>
+    <div class="fb" id="fb"></div>
+  </div>`;
+  $("main").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+    const right=b.textContent===it.a; if(right) Q.ok++;
+    $("main").querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.textContent===it.a)x.classList.add("right");});
+    if(!right) b.classList.add("wrong");
+    $("fb").innerHTML=`<div class="t ${right?"ok":"no"}">${right?"정답!":"아쉬워요"} — ${esc(it.a)}</div>
+      ${it.n?`<div>${esc(it.n)}</div>`:""}
+      <button class="next" id="again">🔊 다시 듣기</button>
+      <button class="primary next" id="nx">${Q.i+1<Q.list.length?"다음 문제":"결과 보기"}</button>`;
+    speak(it.r);
+    $("again").onclick=()=>speak(it.r);
+    $("nx").onclick=()=>{Q.i++;showQ();};
+  });
+}
+
+/* 강세 찾기 */
+const STRESS=ALL.items.filter(it=>it.r.includes(ACC)&&[...plain(it.r)].filter(c=>VOW.includes(c)).length>=2);
+function startStress(){ Q={id:"stress-find",list:shuffle([...STRESS]).slice(0,10),i:0,ok:0}; showS(); }
+function showS(){
+  if(Q.i>=Q.list.length) return result("stress-find",Q.ok,Q.list.length,startStress);
+  const it=Q.list[Q.i], w=plain(it.r), si=it.r.indexOf(ACC)-1;
+  const pos=[...w].map((c,i)=>VOW.includes(c)?i:-1).filter(i=>i>=0);
+  const shown=i=>esc(w.slice(0,i))+'<em class="s">'+esc(w[i])+'</em>'+esc(w.slice(i+1));
+  $("main").innerHTML=`<div class="card q">
+    <div class="score"><span>${Q.i+1} / ${Q.list.length}</span><span>맞힘 ${Q.ok}</span></div>
+    <div class="ask">강세는 어디에 있을까요? 빨간 모음을 골라 보세요.</div>
+    <div class="prompt ru">${esc(w)}</div>
+    <div class="ko">${esc(it.k)}</div>
+    <div class="opts ru">${pos.map(p=>`<button data-p="${p}">${shown(p)}</button>`).join("")}</div>
+    <div class="fb" id="fb"></div>
+  </div>`;
+  $("main").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+    const right=+b.dataset.p===si; if(right) Q.ok++;
+    $("main").querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(+x.dataset.p===si)x.classList.add("right");});
+    if(!right) b.classList.add("wrong");
+    $("fb").innerHTML=`<div class="t ${right?"ok":"no"}">${right?"정답!":"아쉬워요"} — <span class="ru">${mark(it.r)}</span> [${esc(it.a)}]</div>
+      <button class="next" id="again">🔊 다시 듣기</button>
+      <button class="primary next" id="nx">${Q.i+1<Q.list.length?"다음 문제":"결과 보기"}</button>`;
+    speak(it.r);
+    $("again").onclick=()=>speak(it.r);
+    $("nx").onclick=()=>{Q.i++;showS();};
+  });
+}
+
+function result(id,ok,n,retry){
+  const pct=Math.round(ok/n*100);
+  if(!(S.best[id]>=pct)){S.best[id]=pct;save();}
+  lessonBar();
+  $("main").innerHTML=`<div class="card result">
+    <div class="big">${ok} / ${n}</div>
+    <p>${pct>=80?"훌륭해요! 이 규칙은 잘 익혔어요 ✓":"규칙 설명을 한 번 더 보고 다시 도전해 보세요."}<br>최고 기록 ${S.best[id]}점</p>
+    <button class="primary next" id="re">다시 풀기</button>
+  </div>`;
+  $("re").onclick=retry;
+}
+render();
+</script>
+</body>
+</html>
